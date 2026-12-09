@@ -1,0 +1,141 @@
+/* 흰 바탕 + 각진 가는 테두리 카드 + 커서 반응 */
+:root { --bg: #ffffff; --ink: #000000; --ink-2: #333333; --ink-3: #777777; --line: #000; --soft: #f6f6f6; --accent: #0f5a3c; --accent-soft: #eef5f1; --hair: rgba(0, 0, 0, .12); }
+body { background-image: none; }
+.shell { margin: 0 auto; }
+.site-head::after { height: 1px; background: var(--hair); bottom: -1px; }
+.site-head nav a { position: relative; }
+.site-head nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 2px; background: var(--accent); transition: right .25s ease; }
+.site-head nav a:hover { text-decoration: none; color: var(--accent); }
+.site-head nav a:hover::after { right: 0; }
+.avatar { box-shadow: none; border: 1px solid var(--hair); transition: border-color .2s, transform .25s, box-shadow .25s; }
+.avatar:hover { border-color: #000; transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--accent); }
+.about-role { font-weight: 300; }
+.about-role .ch { display: inline-block; transition: transform .25s cubic-bezier(.2, .8, .2, 1), color .2s, font-weight .2s; }
+.about-role .ch:hover { transform: translateY(-10px); color: var(--accent); font-weight: 800; }
+
+section[id]:not(.profile) { padding-top: 0; margin-top: 72px; }
+section[id]:not(.profile)::before { display: none; }
+.sec-label { font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -.02em; color: #000; padding-bottom: 10px; border-bottom: 1px solid #000; }
+
+/* 항목 하나하나가 가는 테두리 카드 */
+.entry, #research > .proj, #projects > .proj { position: relative; border: 1px solid var(--hair) !important; padding: 20px 24px !important; margin-top: 12px !important; background: var(--bg) !important; transition: border-color .2s ease, transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease; }
+section[id] > .entry:first-of-type, section[id] > .proj:first-of-type { margin-top: 22px !important; }
+.entry::before, #research > .proj::before, #projects > .proj::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(15, 90, 60, .10), transparent 70%); }
+.entry:hover, #research > .proj:hover, #projects > .proj:hover { border-color: #000 !important; transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--accent); }
+.entry:hover::before, #research > .proj:hover::before, #projects > .proj:hover::before { opacity: 1; }
+.entry > *, .proj > * { position: relative; }
+.proj-title, h3.proj-title, .entry h3 { transition: color .2s; }
+.proj:hover .proj-title, .entry:hover h3 { color: var(--accent); }
+
+.tags span { transition: background .15s, color .15s, transform .15s; cursor: default; }
+.tags span:hover { background: var(--accent) !important; color: #fff; transform: translateY(-2px); }
+.pub { border-color: var(--hair); border-left-color: var(--accent); background: var(--soft); transition: border-color .2s; }
+.proj:hover .pub { border-color: var(--accent); }
+.proj ul li::before { box-shadow: none; transition: transform .2s; }
+.proj ul li:hover::before { transform: rotate(45deg) scale(1.4); }
+.icons a { background: #fff; transition: background .15s, color .15s, transform .15s; }
+.icons a:hover { transform: translateY(-2px); }
+.site-foot { background: #000; }
+
+/* 커서를 따라다니는 네모 */
+.cur { position: fixed; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; z-index: 1000; pointer-events: none; background: #fff; mix-blend-mode: difference; transition: width .18s, height .18s, margin .18s, opacity .2s; opacity: 0; }
+.cur.on { opacity: 1; }
+.cur.big { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+@media (pointer: coarse) { .cur { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cur { display: none; } .entry, .proj, .avatar, .about-role .ch, .tags span { transition: none; } .entry:hover, .proj:hover, .avatar:hover { transform: none; } }
+
+/* ---- 호버를 은은하게 ---- */
+.entry, #research > .proj, #projects > .proj, .avatar, .tags span, .icons a, .about-role .ch { transition-duration: .35s; transition-timing-function: ease; }
+.entry:hover, #research > .proj:hover, #projects > .proj:hover { border-color: rgba(0, 0, 0, .38) !important; transform: none; box-shadow: none; }
+.entry::before, #research > .proj::before, #projects > .proj::before { background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(15, 90, 60, .05), transparent 70%); transition: opacity .45s; }
+.proj:hover .proj-title, .entry:hover h3 { color: inherit; }
+.proj:hover .pub { border-color: var(--hair); border-left-color: var(--accent); }
+.avatar:hover { border-color: rgba(0, 0, 0, .38); transform: none; box-shadow: none; }
+.about-role .ch:hover { transform: translateY(-3px); color: var(--accent); font-weight: inherit; }
+.tags span:hover { background: var(--accent-soft) !important; color: var(--accent); transform: none; }
+.icons a:hover { transform: none; }
+.proj ul li:hover::before { transform: none; }
+.site-head nav a::after { height: 1px; transition: right .4s ease; }
+.cur { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--accent); mix-blend-mode: normal; opacity: 0; transition: width .3s, height .3s, margin .3s, opacity .3s; }
+.cur.on { opacity: .55; }
+.cur.big { width: 22px; height: 22px; margin: -11px 0 0 -11px; opacity: .22; }
+
+/* ---- 커서를 따라다니는 빛: 더 진하게, 빛 안에서 망점이 선명하게 드러남 ---- */
+.entry::before, #research > .proj::before, #projects > .proj::before {
+  background:
+    radial-gradient(circle, rgba(15, 90, 60, .5) 1.2px, transparent 1.6px) 0 0 / 9px 9px,
+    radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(15, 90, 60, .22), transparent 72%);
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, .8) 40%, transparent 80%);
+          mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, .8) 40%, transparent 80%);
+  transition: opacity .35s;
+}
+
+.pub { background: rgba(246, 246, 246, .82); }
+
+/* 망점 위에서도 글씨가 읽히도록: 글자 둘레에 흰 테두리를 두르고, 글줄 뒤는 흰색으로 덮는다 */
+.entry h3, .entry .line, .proj-title, .proj ul li, .proj .blk, .proj .links, .pub p { text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff, 0 0 8px #fff; }
+.proj ul li, .entry .line:not(.date), .proj .links { width: fit-content; max-width: 100%; background: rgba(255, 255, 255, .86); box-shadow: 0 0 0 3px rgba(255, 255, 255, .86); }
+.pub b, .tags span { text-shadow: none; }
+.pub { background: rgba(246, 246, 246, .94); }
+
+/* 망점 조명을 카드 안이 아니라 페이지 전체에서 커서를 따라다니게 한다 */
+.entry::before, #research > .proj::before, #projects > .proj::before { display: none; }
+.glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background:
+    radial-gradient(circle, rgba(15, 90, 60, .5) 1.2px, transparent 1.6px) 0 0 / 9px 9px,
+    radial-gradient(300px circle at var(--gx, 50%) var(--gy, 50%), rgba(15, 90, 60, .22), transparent 72%);
+  -webkit-mask-image: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, .8) 40%, transparent 80%);
+          mask-image: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), #000 0%, rgba(0, 0, 0, .8) 40%, transparent 80%); }
+.glow.on { opacity: 1; }
+.about-label, .about-role, .p-name, .sec-label, header nav a, header .brand { text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff, 0 0 8px #fff; }
+.entry, #research > .proj, #projects > .proj { background: transparent !important; }
+.tags span { background: #fff; }
+
+/* 프로필 사진에도 빈칸일 때와 같은 검은 테두리를 유지한다 */
+.avatar, .avatar:hover { border: 1px solid #000; }
+img.avatar { padding: 5px; background: #fff; box-sizing: border-box; }
+
+/* 망점 위 글씨: 흰 박스를 깔지 않고 글자 둘레에만 흰 테두리를 두른다 */
+.proj ul li, .entry .line:not(.date), .proj .links { width: auto; background: none; box-shadow: none; }
+.entry h3, .entry .line, .proj-title, .proj ul li, .proj .blk, .proj .links, .pub p,
+.about-label, .about-role, .about-sub, .p-name, .sec-label, header nav a, header .brand {
+  text-shadow:
+    -1.5px 0 0 #fff, 1.5px 0 0 #fff, 0 -1.5px 0 #fff, 0 1.5px 0 #fff,
+    -1.1px -1.1px 0 #fff, 1.1px -1.1px 0 #fff, -1.1px 1.1px 0 #fff, 1.1px 1.1px 0 #fff,
+    -2.5px 0 0 #fff, 2.5px 0 0 #fff, 0 -2.5px 0 #fff, 0 2.5px 0 #fff,
+    -1.8px -1.8px 0 #fff, 1.8px -1.8px 0 #fff, -1.8px 1.8px 0 #fff, 1.8px 1.8px 0 #fff,
+    0 0 4px #fff;
+}
+.pub b, .tags span { text-shadow: none; }
+
+/* 주요 내용 글줄만은 글자 테두리 대신 흰 박스를 깐다 */
+.proj ul li { width: fit-content; max-width: 100%; background: rgba(255, 255, 255, .86); box-shadow: 0 0 0 3px rgba(255, 255, 255, .86); text-shadow: none; }
+
+/* "주요 내용" 라벨과 글줄을 하나의 흰 박스로 묶는다 */
+.main-box { width: fit-content; max-width: 100%; background: rgba(255, 255, 255, .86); box-shadow: 0 0 0 5px rgba(255, 255, 255, .86); }
+.main-box > .blk:first-child { margin-top: 0; }
+.main-box > ul { margin-bottom: 0; }
+.main-box .blk, .main-box ul li { text-shadow: none; background: none; box-shadow: none; width: auto; }
+.proj > .main-box { margin-top: 16px; }
+
+/* 글꼴: JetBrains Mono (SIL OFL). 한글은 이 글꼴에 없어 Pretendard로 표시된다 */
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("fonts/JetBrainsMono-Medium.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700 900; font-style: normal; font-display: swap; src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2"); }
+:root { --mono: "JetBrains Mono", "Pretendard Variable", ui-monospace, Menlo, Consolas, monospace; }
+
+/* 배지가 달린 박스(.pub)를 페이지 배경과 같은 흰색으로 */
+.pub { background: #fff; }
+
+/* Education · Work Experience · Scholarships 항목을 더 촘촘하게 */
+.entry { padding: 13px 22px !important; margin-top: 8px !important; }
+.entry h3 { font-size: 18px; line-height: 1.25; }
+.entry .line { line-height: 1.4; margin-top: 0; font-size: 15px; }
+.entry .line:first-of-type { margin-top: 3px; }
+.entry > .line.date { margin-top: 2px; font-size: 13px; }
+.entry > .line.date { white-space: nowrap; }
+@media (min-width: 801px) { .entry:has(> .line.date) { grid-template-columns: 170px minmax(0, 1fr); column-gap: 24px; } }
+/* 학교·회사 이름 아래 줄은 작고 연하게 */
+.entry .line:not(.date) { font-size: 13.5px; color: var(--ink-3); }
+/* Education 박스 사이 간격 */
+#education .entry + .entry { margin-top: 14px !important; }
